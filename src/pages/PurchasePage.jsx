@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import toast from 'react-hot-toast';
 import axios from 'axios'; 
+// import api from '../api/axiosConfig'; 
 
 const PurchasePage = () => {
   const { id } = useParams();
@@ -47,10 +48,10 @@ const PurchasePage = () => {
   if (!food) return <div>Loading...</div>;
 
   return (
-    <div className="max-w-lg text-black mx-auto mt-10 p-6 bg-white rounded shadow">
+    <div className="max-w-lg text-black mx-auto my-10 p-6 bg-white rounded shadow">
       <h2 className="text-2xl font-bold mb-4">Purchase {food.name}</h2>
       <form onSubmit={handlePurchase} className="space-y-4">
-        <div><strong>Price:</strong> ${food.price}</div>
+        <div><strong>Price: {food.price}</strong> $</div>
         <div>
           <label>Quantity</label>
           <input

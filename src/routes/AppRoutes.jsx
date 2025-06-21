@@ -10,6 +10,7 @@ import FoodDetails from "../pages/FoodDetails";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
 import PrivateRoute from "./PrivateRoute";
+import PurchasePage from '../pages/PurchasePage';
 
 const router = createBrowserRouter([
   {
@@ -27,15 +28,14 @@ const router = createBrowserRouter([
       { path: "/register", element: <Register /> },
 
       // 🔐 Protected Routes
-      // {
-      //   path: "/purchase/:id",
-      //   element: (
-      //     <PrivateRoute>
-      //       <PurchasePage />
-      //     </PrivateRoute>
-      //   ),
-      // },
-
+      {
+        path: "/purchase/:id",
+        element: (
+          <PrivateRoute>
+            <PurchasePage />
+          </PrivateRoute>
+        ),
+      },
       {
         path: "/add-food",
         element: (

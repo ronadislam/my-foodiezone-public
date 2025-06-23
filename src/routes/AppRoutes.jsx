@@ -26,6 +26,7 @@ const router = createBrowserRouter([
       { path: "/gallery", element: <Gallery /> },
       { path: "/login", element: <Login /> },
       { path: "/register", element: <Register /> },
+      { path: "/gallery", element: <Gallery />},
 
       // 🔐 Protected Routes
       {

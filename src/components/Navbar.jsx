@@ -2,6 +2,7 @@ import { useContext, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import { Menu, X } from "lucide-react";
+import ThemeToggle from "../components/ThemeToggle";
 
 const Navbar = () => {
   const { user, logout, loading } = useContext(AuthContext);
@@ -10,16 +11,13 @@ const Navbar = () => {
 
   const toggleMenu = () => setIsOpen(!isOpen);
   const toggleDropdown = () => setDropdownOpen(!dropdownOpen);
-
   const handleLogout = () => {
     logout();
     setIsOpen(false);
     setDropdownOpen(false);
   };
 
-  if (loading) {
-    return null; 
-  }
+  if (loading) return null;
 
   const navLinks = (
     <>
@@ -44,10 +42,17 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex gap-6 text-black items-center">
+        <nav className="hidden md:flex items-center gap-6 text-black">
           <ul className="flex gap-6 text-sm font-medium text-gray-700">
             {navLinks}
           </ul>
+
+          {/* Theme Toggle Desktop */}
+          <div className="ml-4">
+            <ThemeToggle />
+          </div>
+
+          {/* User Section */}
           {user ? (
             <div className="relative">
               <img
@@ -67,14 +72,14 @@ const Navbar = () => {
             </div>
           ) : (
             <div className="flex gap-3">
-              <Link to="/login" className="px-4 py-1 font-semibold border rounded dark:border-gray-800 dark:text-gray-800 hover:dark:bg-gray-800 hover:text-white ">Login</Link>
+              <Link to="/login" className="px-4 py-1 font-semibold border rounded dark:border-gray-800 dark:text-gray-800 hover:dark:bg-gray-800 hover:text-white">Login</Link>
               <Link to="/register" className="bg-orange-500 text-white px-3 py-1 rounded hover:bg-orange-600 text-sm">Register</Link>
             </div>
           )}
         </nav>
 
         {/* Mobile Menu Button */}
-        <div className="md:hidden ">
+        <div className="md:hidden">
           <button onClick={toggleMenu}>
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -87,6 +92,13 @@ const Navbar = () => {
           <ul className="flex flex-col gap-4 py-2 text-sm font-medium text-gray-700">
             {navLinks}
           </ul>
+
+          {/* Theme Toggle Mobile */}
+          <div className="pt-3 pb-2">
+            <ThemeToggle />
+          </div>
+
+          {/* Auth Section */}
           <div className="flex flex-col gap-2 pt-2">
             {user ? (
               <>

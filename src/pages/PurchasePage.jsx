@@ -13,7 +13,7 @@ const PurchasePage = () => {
 
 
   useEffect(() => {
-    axios.get(`/api/foods/${id}`)
+    axios.get(`http://localhost:5000/api/foods/${id}`)
       .then(res => setFood(res.data))
       .catch(err => {
         console.error(err);
@@ -35,7 +35,7 @@ const PurchasePage = () => {
     };
 
     try {
-      const res = await axios.post('/api/orders', order);
+      const res = await axios.post('http://localhost:5000/api/orders', order);
       if (res.status === 200 || res.status === 201) {
         toast.success('Purchase Successful!');
       }

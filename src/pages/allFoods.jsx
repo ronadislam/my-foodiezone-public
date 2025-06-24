@@ -29,8 +29,9 @@ const AllFoods = () => {
     <div>
       {/* Title Section */}
       <div className="bg-[url('/images/food-bg.jpg')] bg-cover bg-center py-20 text-center">
-        <h1 className="text-5xl font-bold text-white drop-shadow-lg">All Foods</h1>
+        <h1 className="text-5xl font-bold text-orange-500 drop-shadow-lg">All Foods</h1>
       </div>
+      
 
       {/* Search Bar */}
       <div className="text-center my-6">
@@ -39,7 +40,7 @@ const AllFoods = () => {
           placeholder="Search food by name..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="px-4 py-2 border border-gray-300 rounded-md w-80 focus:outline-none"
+          className="px-4 py-2 border border-gray-500 rounded-md w-80 focus:outline-none"
         />
       </div>
 

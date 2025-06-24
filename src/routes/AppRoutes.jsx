@@ -10,7 +10,8 @@ import FoodDetails from "../pages/FoodDetails";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
 import PrivateRoute from "./PrivateRoute";
-import PurchasePage from '../pages/PurchasePage';
+import PurchasePage from "../pages/PurchasePage";
+import UpdateFood from "../pages/updateFood";
 
 const router = createBrowserRouter([
   {
@@ -26,7 +27,7 @@ const router = createBrowserRouter([
       { path: "/gallery", element: <Gallery /> },
       { path: "/login", element: <Login /> },
       { path: "/register", element: <Register /> },
-      { path: "/gallery", element: <Gallery />},
+      { path: "/gallery", element: <Gallery /> },
 
       // 🔐 Protected Routes
       {
@@ -54,10 +55,27 @@ const router = createBrowserRouter([
         ),
       },
       {
+        path: "/update-food/:id",
+        element: (
+          <PrivateRoute>
+            <UpdateFood />
+          </PrivateRoute> ),
+           loader: ({ params }) => fetch(`http://localhost:5000/api/foods/${params.id}`)
+        
+      },
+      {
         path: "/my-orders",
         element: (
           <PrivateRoute>
             <MyOrders />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "/update-food/:id",
+        element: (
+          <PrivateRoute>
+            <UpdateFood />
           </PrivateRoute>
         ),
       },

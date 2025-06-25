@@ -8,4 +8,6 @@ export default defineConfig({
   daisyui: {
   themes: ["light", "dark"],
 },
+
+
 })

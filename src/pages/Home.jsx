@@ -1,4 +1,7 @@
 import { Link } from "react-router-dom";
+import WhyChooseUs from "./WhyChooseUs";
+import Testimonials from "./Testimonials";
+import TopFoods from "./TopFoods";
 
 const Home = () => {
   return (
@@ -25,41 +28,13 @@ const Home = () => {
         </div>
       </div>
 
-      {/* ✅ Extra Section 1: Customer Testimonials */}
-      {/* <section className="py-12 bg-gray-50 text-center">
-        <h2 className="text-3xl font-bold mb-6 text-gray-800">What Our Customers Say</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 px-6 md:px-20">
-          {[
-            { name: "Rony", comment: "Best food ever! Fast delivery & tasty dishes!" },
-            { name: "Sadia", comment: "Great service, and the presentation was lovely." },
-            { name: "Jamal", comment: "Fresh ingredients and amazing flavors!" }
-          ].map((review, i) => (
-            <div key={i} className="bg-white shadow-lg p-6 rounded-lg">
-              <p className="text-gray-700 italic">"{review.comment}"</p>
-              <h4 className="mt-4 font-semibold text-gray-900">— {review.name}</h4>
-            </div>
-          ))}
-        </div>
-      </section> */}
+        {/* Why Choose us */}
+      <WhyChooseUs></WhyChooseUs>
 
-      {/* ✅ Extra Section 2: Healthy Eating Tips */}
-      {/* <section className="py-12 bg-white text-center">
-        <h2 className="text-3xl font-bold mb-6 text-gray-800">Healthy Eating Tips</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 px-6 md:px-20">
-          <div className="bg-green-100 p-6 rounded-lg">
-            <h3 className="font-bold mb-2">Eat More Vegetables</h3>
-            <p className="text-sm text-gray-700">Include colorful vegetables in every meal to boost immunity.</p>
-          </div>
-          <div className="bg-green-100 p-6 rounded-lg">
-            <h3 className="font-bold mb-2">Stay Hydrated</h3>
-            <p className="text-sm text-gray-700">Drink at least 8 glasses of water every day to stay healthy.</p>
-          </div>
-          <div className="bg-green-100 p-6 rounded-lg">
-            <h3 className="font-bold mb-2">Avoid Processed Foods</h3>
-            <p className="text-sm text-gray-700">Stick to natural ingredients for a healthy lifestyle.</p>
-          </div>
-        </div>
-      </section> */}
+      {/* Testimonials */}
+      <Testimonials></Testimonials>
+
+      <TopFoods></TopFoods>
     </div>
   );
 };

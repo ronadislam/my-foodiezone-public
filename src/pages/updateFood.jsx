@@ -57,8 +57,8 @@ const UpdateFood = () => {
   };
 
   return (
-    <div className="max-w-xl mx-auto mt-10">
-      <h2 className="text-2xl font-semibold mb-4">Update Food</h2>
+    <div className="max-w-xl mx-auto mb-10 mt-10">
+      <h2 className="text-2xl font-semibold text-center mb-4">Update Food</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
         <input
           type="text"

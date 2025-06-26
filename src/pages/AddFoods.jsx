@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import toast from 'react-hot-toast';
-import axios from 'axios'; // ✅ axios import
+import axios from 'axios';
 
 const AddFood = () => {
   const { user } = useContext(AuthContext);
@@ -23,7 +23,7 @@ const AddFood = () => {
     };
 
     try {
-      const res = await axios.post('http://localhost:5000/api/foods', newFood); // ✅ axios POST
+      const res = await axios.post('http://localhost:5000/api/foods', newFood); // axios POST
       if (res.data.insertedId || res.data.acknowledged) {
         toast.success('Food added successfully!');
         form.reset();
@@ -36,15 +36,15 @@ const AddFood = () => {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
-      <h2 className="text-2xl font-bold mb-4">Add New Food</h2>
+      <h2 className="text-2xl font-bold text-center mb-4">Add New Food</h2>
       <form onSubmit={handleAddFood} className="grid gap-4">
-        <input name="name" placeholder="Food Name" required className="input input-bordered" />
-        <input name="image" placeholder="Image URL" required className="input input-bordered" />
-        <input name="category" placeholder="Category" required className="input input-bordered" />
-        <input name="quantity" type="number" placeholder="Quantity" required className="input input-bordered" />
-        <input name="price" type="number" placeholder="Price" required className="input input-bordered" />
-        <input name="origin" placeholder="Food Origin" required className="input input-bordered" />
-        <textarea name="description" placeholder="Description" required className="textarea textarea-bordered" />
+        <input name="name" placeholder="Food Name" required className="input input-bordered w-full" />
+        <input name="image" placeholder="Image URL" required className="input input-bordered w-full" />
+        <input name="category" placeholder="Category" required className="input input-bordered w-full" />
+        <input name="quantity" type="number" placeholder="Quantity" required className="input input-bordered w-full" />
+        <input name="price" type="number" placeholder="Price" required className="input input-bordered w-full" />
+        <input name="origin" placeholder="Food Origin" required className="input input-bordered w-full" />
+        <textarea name="description" placeholder="Description" required className="textarea textarea-bordered w-full" />
         <button type="submit" className="btn btn-primary">Add Food</button>
       </form>
     </div>

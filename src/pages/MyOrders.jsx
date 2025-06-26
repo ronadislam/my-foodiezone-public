@@ -69,11 +69,10 @@ const MyOrders = () => {
               key={order._id}
               className="bg-white dark:bg-gray-800 shadow-md rounded-xl overflow-hidden border dark:border-gray-700"
             >
-              <img
-                src={order.foodImage}
-                alt={order.foodName}
+              {/* <img
+                src={order.foodImage} alt={order.foodName}
                 className="w-full h-40 object-cover"
-              />
+              /> */}
               <div className="p-4">
                 <h3 className="text-lg font-semibold mb-1 dark:text-white">{order.foodName}</h3>
                 <p className="text-sm text-gray-600 dark:text-gray-300">

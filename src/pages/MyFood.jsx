@@ -36,7 +36,7 @@ const MyFoodsPage = () => {
           {foods.map(food => (
             <div key={food._id} className="border p-4 rounded shadow">
               <img
-                src={food.foodImage || food.image}  // image নাম ভ্যারিয়েবল চেক করে নেওয়া ভালো
+                src={food.foodImage || food.image} 
                 alt={food.foodName || food.name}
                 className="w-full h-40 object-cover rounded"
               />

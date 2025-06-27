@@ -28,7 +28,7 @@ const MyFoodsPage = () => {
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-6">
-      <h2 className="text-2xl font-bold mb-4">🍽️ My Foods</h2>
+      <h2 className="text-2xl font-bold text-center mb-4"> My Foods</h2>
       {foods.length === 0 ? (
         <p className="text-center text-gray-500">You haven't added any foods yet.</p>
       ) : (

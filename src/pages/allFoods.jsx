@@ -1,26 +1,39 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 const AllFoods = () => {
   const [foods, setFoods] = useState([]);
   const [search, setSearch] = useState("");
   const [filteredFoods, setFilteredFoods] = useState([]);
+  const location = useLocation();
 
-  // Load all food data
+  const fetchFoods = async () => {
+    try {
+      const res = await axios.get("http://localhost:5000/api/foods");
+      setFoods(res.data);
+      setFilteredFoods(res.data);
+    } catch (error) {
+      console.error("Error fetching foods:", error);
+    }
+  };
+
   useEffect(() => {
-    axios.get("http://localhost:5000/api/foods")
-      .then(res => {
-        setFoods(res.data);
-        setFilteredFoods(res.data);
-      })
-      .catch(err => console.error(err));
+    fetchFoods();
   }, []);
 
-  // Search logic
+  useEffect(() => {
+    if (location.state?.updated) {
+      fetchFoods();
+      window.history.replaceState({}, document.title);
+    }
+  }, [location.state]);
+
   useEffect(() => {
     const result = foods.filter(food =>
-      food.name.toLowerCase().includes(search.toLowerCase())
+      (food.foodName || food.name)
+        .toLowerCase()
+        .includes(search.toLowerCase())
     );
     setFilteredFoods(result);
   }, [search, foods]);
@@ -31,7 +44,6 @@ const AllFoods = () => {
       <div className="bg-[url('/images/food-bg.jpg')] bg-cover bg-center py-20 text-center">
         <h1 className="text-5xl font-bold text-orange-500 drop-shadow-lg">All Foods</h1>
       </div>
-      
 
       {/* Search Bar */}
       <div className="text-center my-6">
@@ -49,8 +61,14 @@ const AllFoods = () => {
         {filteredFoods.length > 0 ? (
           filteredFoods.map(food => (
             <div key={food._id} className="bg-white rounded-xl shadow-md p-4 space-y-2 hover:shadow-lg transition">
-              <img src={food.image} alt={food.name} className="w-full h-48 object-cover rounded-md" />
-              <h3 className="text-xl text-black font-semibold">{food.name}</h3>
+              <img
+                src={food.foodImage || food.image}
+                alt={food.foodName || food.name}
+                className="w-full h-48 object-cover rounded-md"
+              />
+              <h3 className="text-xl text-black font-semibold">
+                {food.foodName || food.name}
+              </h3>
               <p className="text-green-600 font-medium">${food.price}</p>
               <p className="text-gray-600 text-sm">Available Quantity: {food.quantity}</p>
               <Link to={`/food/${food._id}`}>

@@ -1,13 +1,15 @@
-import { useLoaderData } from "react-router-dom";
+import { useLoaderData, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { useState, useEffect } from "react";
+import toast, { ToastBar } from "react-hot-toast";
 
 const UpdateFood = () => {
   const food = useLoaderData();
+  const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
-    foodName: "",
-    foodImage: "",
+    name: "",
+    image: "",
     price: "",
     quantity: "",
     category: "",
@@ -18,8 +20,8 @@ const UpdateFood = () => {
   useEffect(() => {
     if (food) {
       setFormData({
-        foodName: food.foodName || "",
-        foodImage: food.foodImage || "",
+        name: food.name || "",
+        image: food.image || "",
         price: food.price || "",
         quantity: food.quantity || "",
         category: food.category || "",
@@ -28,10 +30,6 @@ const UpdateFood = () => {
       });
     }
   }, [food]);
-
-  if (!food || !food._id) {
-    return <p className="text-center mt-10">Loading food data...</p>;
-  }
 
   const handleChange = e => {
     const { name, value } = e.target;
@@ -46,13 +44,14 @@ const UpdateFood = () => {
         formData
       );
       if (response.data.modifiedCount > 0) {
-        alert("✅ Food updated successfully!");
+        toast('✅ Food updated successfully');
+        navigate("/my-foods");
       } else {
-        alert("ℹ️ No changes were made.");
+        toast("ℹ️ No changes were made.");
       }
     } catch (error) {
       console.error("Error updating food:", error);
-      alert("❌ Failed to update food.");
+      toast("❌ Failed to update food.");
     }
   };
 
@@ -62,8 +61,8 @@ const UpdateFood = () => {
       <form onSubmit={handleSubmit} className="space-y-4">
         <input
           type="text"
-          name="foodName"
-          value={formData.foodName}
+          name="name"
+          value={formData.name}
           onChange={handleChange}
           placeholder="Food Name"
           className="input input-bordered w-full"
@@ -71,8 +70,8 @@ const UpdateFood = () => {
         />
         <input
           type="text"
-          name="foodImage"
-          value={formData.foodImage}
+          name="image"
+          value={formData.image}
           onChange={handleChange}
           placeholder="Image URL"
           className="input input-bordered w-full"

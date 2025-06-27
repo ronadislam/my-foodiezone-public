@@ -74,6 +74,7 @@ const MyOrders = () => {
                 className="w-full h-40 object-cover"
               /> */}
               <div className="p-4">
+                
                 <h3 className="text-lg font-semibold mb-1 dark:text-white">{order.foodName}</h3>
                 <p className="text-sm text-gray-600 dark:text-gray-300">
                   Price: <span className="font-medium">${order.price}</span>

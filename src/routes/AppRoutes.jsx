@@ -59,9 +59,12 @@ const router = createBrowserRouter([
         element: (
           <PrivateRoute>
             <UpdateFood />
-          </PrivateRoute> ),
-           loader: ({ params }) => fetch(`https://restaurant-code-server-nine.vercel.app/api/foods/${params.id}`)
-        
+          </PrivateRoute>
+        ),
+        loader: ({ params }) =>
+          fetch(
+            `https://restaurant-code-server-nine.vercel.app/api/foods/${params.id}`
+          ),
       },
       {
         path: "/my-orders",

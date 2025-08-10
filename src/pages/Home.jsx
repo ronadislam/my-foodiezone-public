@@ -8,33 +8,36 @@ const Home = () => {
     <div>
       {/* ✅ Banner Section */}
       <div
-        className="bg-cover bg-center h-[70vh] md:h-[80vh] flex items-center justify-center text-white px-4 md:px-6"
+        className="bg-cover bg-center h-[70vh] md:h-[80vh] flex items-center px-4 md:px-12 lg:px-20"
         style={{
-          backgroundImage: `url('https://i.ibb.co/SDW3NZ0H/2208-i203-047-S-m004-c13-restaurant-bar-cafe-furniture-interior-cartoon.jpg')`,
+          backgroundImage: `url('https://i.ibb.co.com/gFSk5vDt/flat-lay-thanksgiving-food-border-assortment-with-copy-space.jpg')`,
         }}
       >
-        <div className="bg-black/60 p-4 sm:p-6 md:p-8 rounded-xl text-center max-w-lg md:max-w-2xl">
-          <h1 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-3 md:mb-4">
-            Welcome to FoodieZone
+        {/* Text Content */}
+        <div className="bg-black/50 p-6 sm:p-8 md:p-10 rounded-xl max-w-lg md:max-w-xl text-left text-gray-100">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 leading-tight">
+            Welcome to <span className="text-yellow-400">FoodieZone</span>
           </h1>
-          <p className="mb-4 md:mb-6 text-sm sm:text-base md:text-lg">
-            Explore our top-rated dishes and satisfy your cravings today.
+          <p className="mb-6 text-base sm:text-lg md:text-xl text-gray-200">
+            Discover mouth-watering dishes made with love. Let your cravings
+            guide you to the flavors you deserve.
           </p>
           <Link to="/foods">
-            <button className="px-4 py-2 sm:px-6 sm:py-2 bg-yellow-400 text-black font-semibold rounded hover:bg-yellow-300 transition duration-300 text-sm sm:text-base">
+            <button className="px-6 py-3 bg-yellow-400 text-black font-semibold rounded-lg hover:bg-yellow-300 transition duration-300 text-sm sm:text-base">
               See All Foods
             </button>
           </Link>
         </div>
       </div>
 
-        {/* Why Choose us */}
-      <WhyChooseUs></WhyChooseUs>
+      {/* Why Choose Us */}
+      <WhyChooseUs />
 
       {/* Testimonials */}
-      <Testimonials></Testimonials>
+      <Testimonials />
 
-      <TopFoods></TopFoods>
+      {/* Top Foods */}
+      <TopFoods />
     </div>
   );
 };

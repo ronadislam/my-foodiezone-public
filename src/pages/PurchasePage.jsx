@@ -13,7 +13,7 @@ const PurchasePage = () => {
   const [isOutOfStock, setIsOutOfStock] = useState(false);
 
   useEffect(() => {
-    axios.get(`http://localhost:5000/api/foods/${id}`)
+    axios.get(`https://restaurant-code-server-nine.vercel.app/api/foods/${id}`)
       .then(res => {
         setFood(res.data);
         // Check if this food is added by current user
@@ -51,7 +51,7 @@ const PurchasePage = () => {
     };
 
     try {
-      const res = await axios.post('http://localhost:5000/api/orders', order);
+      const res = await axios.post('https://restaurant-code-server-nine.vercel.app/api/orders', order);
       if (res.status === 200 || res.status === 201) {
         toast.success('Purchase Successful!');
       }

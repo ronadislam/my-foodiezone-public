@@ -80,8 +80,8 @@ const Navbar = () => {
 
         {/* Mobile Menu Button */}
         <div className="md:hidden">
-          <button onClick={toggleMenu}>
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          <button onClick={toggleMenu} className="">
+            {isOpen ? <X className="w-6 h-6 " /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>

@@ -10,7 +10,7 @@ const MyFoodsPage = () => {
 
   useEffect(() => {
     if (user?.email) {
-      fetch(`http://localhost:5000/api/my-foods?email=${user.email}`)
+      fetch(`https://restaurant-code-server-nine.vercel.app/api/my-foods?email=${user.email}`)
         .then(res => res.json())
         .then(data => {
           setFoods(data);

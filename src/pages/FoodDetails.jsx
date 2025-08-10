@@ -7,7 +7,7 @@ const FoodDetails = () => {
   const [food, setFood] = useState(null);
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/foods/${id}`)
+    fetch(`https://restaurant-code-server-nine.vercel.app/api/foods/${id}`)
       .then(res => res.json())
       .then(data => setFood(data))
       .catch(err => console.error(err));

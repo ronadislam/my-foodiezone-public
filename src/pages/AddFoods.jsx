@@ -23,7 +23,7 @@ const AddFood = () => {
     };
 
     try {
-      const res = await axios.post('http://localhost:5000/api/foods', newFood); // axios POST
+      const res = await axios.post('https://restaurant-code-server-nine.vercel.app/api/foods', newFood); // axios POST
       if (res.data.insertedId || res.data.acknowledged) {
         toast.success('Food added successfully!');
         form.reset();

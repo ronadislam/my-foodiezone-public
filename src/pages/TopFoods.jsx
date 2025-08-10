@@ -7,7 +7,7 @@ const TopFoods = () => {
 
   useEffect(() => {
     axios
-      .get("http://localhost:5000/api/top-foods")
+      .get("https://restaurant-code-server-nine.vercel.app/api/top-foods")
       .then((res) => {
         setTopFoods(res.data);
       })

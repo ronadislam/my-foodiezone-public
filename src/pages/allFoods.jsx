@@ -10,7 +10,7 @@ const AllFoods = () => {
 
   const fetchFoods = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/foods");
+      const res = await axios.get("https://restaurant-code-server-nine.vercel.app/api/foods");
       setFoods(res.data);
       setFilteredFoods(res.data);
     } catch (error) {

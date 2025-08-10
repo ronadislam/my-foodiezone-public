@@ -40,7 +40,7 @@ const UpdateFood = () => {
     e.preventDefault();
     try {
       const response = await axios.put(
-        `http://localhost:5000/api/foods/${food._id}`,
+        `https://restaurant-code-server-nine.vercel.app/api/foods/${food._id}`,
         formData
       );
       if (response.data.modifiedCount > 0) {

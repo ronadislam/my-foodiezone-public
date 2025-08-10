@@ -10,7 +10,7 @@ const MyOrders = () => {
 
   const fetchOrders = async () => {
     try {
-      const res = await fetch(`http://localhost:5000/api/orders?email=${user.email}`);
+      const res = await fetch(`https://restaurant-code-server-nine.vercel.app/api/orders?email=${user.email}`);
       if (!res.ok) throw new Error('Failed to fetch orders');
       const data = await res.json();
       setOrders(data);
@@ -27,7 +27,7 @@ const MyOrders = () => {
     if (!confirmDelete) return;
 
     try {
-      const res = await fetch(`http://localhost:5000/api/orders/${id}`, { method: 'DELETE' });
+      const res = await fetch(`https://restaurant-code-server-nine.vercel.app/api/orders/${id}`, { method: 'DELETE' });
       if (res.ok) {
         toast.success("Order deleted!");
         fetchOrders();

@@ -17,9 +17,22 @@ const router = createBrowserRouter([
   {
     path: "/",
     element: <MainLayout />,
-    errorElement: (
-      <div className="text-center p-10 text-red-600">404 - Page Not Found</div>
-    ),
+   errorElement: (
+  <div className="flex flex-col items-center justify-center h-screen bg-gradient-to-br from-gray-50 to-gray-100 text-gray-800">
+    <h1 className="text-9xl font-extrabold text-red-600 drop-shadow-lg">404</h1>
+    <h2 className="mt-4 text-2xl font-semibold">Page Not Found</h2>
+    <p className="mt-2 text-gray-600 max-w-md text-center">
+      Sorry, the page you are looking for doesn’t exist or has been moved.
+    </p>
+    <a
+      href="/"
+      className="mt-6 inline-block px-8 py-3 text-white bg-red-600 rounded-full shadow-md hover:bg-red-700 transition transform hover:scale-105"
+    >
+      Back to Home
+    </a>
+  </div>
+),
+
     children: [
       { path: "/", element: <Home /> },
       { path: "/foods", element: <AllFoods /> },

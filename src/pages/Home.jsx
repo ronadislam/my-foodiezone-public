@@ -2,42 +2,74 @@ import { Link } from "react-router-dom";
 import WhyChooseUs from "./WhyChooseUs";
 import Testimonials from "./Testimonials";
 import TopFoods from "./TopFoods";
+import SalesPromotion from "./SalesPromotion";
+import Newsletter from "./NewsLatter";
+import FAQ from "./FAQ";
 
-const Home = () => {
+// ✅ Hero Section Component
+const Hero = () => {
   return (
-    <div>
-      {/* ✅ Banner Section */}
-      <div
-        className="bg-cover bg-center h-[70vh] md:h-[80vh] flex items-center px-4 md:px-12 lg:px-20"
-        style={{
-          backgroundImage: `url('https://i.ibb.co.com/gFSk5vDt/flat-lay-thanksgiving-food-border-assortment-with-copy-space.jpg')`,
-        }}
-      >
-        {/* Text Content */}
-        <div className="bg-black/50 p-6 sm:p-8 md:p-10 rounded-xl max-w-lg md:max-w-xl text-left text-gray-100">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 leading-tight">
-            Welcome to <span className="text-yellow-400">FoodieZone</span>
-          </h1>
-          <p className="mb-6 text-base sm:text-lg md:text-xl text-gray-200">
-            Discover mouth-watering dishes made with love. Let your cravings
-            guide you to the flavors you deserve.
-          </p>
+    <section
+      className="relative bg-cover bg-center h-[70vh] md:h-[85vh] flex items-center"
+      style={{
+        backgroundImage: `url('https://i.ibb.co.com/gFSk5vDt/flat-lay-thanksgiving-food-border-assortment-with-copy-space.jpg')`,
+      }}
+    >
+      {/* Dark Overlay */}
+      <div className="absolute inset-0 bg-black/50"></div>
+
+      {/* Content */}
+      <div className="relative px-6 md:px-16 lg:px-24 max-w-2xl">
+        <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+          Welcome to{" "}
+          <span className="text-yellow-400 drop-shadow-lg">FoodieZone</span>
+        </h1>
+        <p className="mt-4 text-lg md:text-xl text-gray-200">
+          Discover delicious meals made with love.  
+          From comfort food to gourmet dishes, satisfy your cravings here.
+        </p>
+
+        {/* CTA Buttons */}
+        <div className="mt-6 flex gap-4">
           <Link to="/foods">
-            <button className="px-6 py-3 bg-yellow-400 text-black font-semibold rounded-lg hover:bg-yellow-300 transition duration-300 text-sm sm:text-base">
-              See All Foods
+            <button className="px-6 py-3 bg-yellow-400 text-black font-semibold rounded-xl shadow-md hover:bg-yellow-300 transition duration-300">
+              🍴 Explore Foods
+            </button>
+          </Link>
+          <Link to="/about">
+            <button className="px-6 py-3 bg-transparent border border-white text-white font-semibold rounded-xl hover:bg-white hover:text-black transition duration-300">
+              Learn More
             </button>
           </Link>
         </div>
       </div>
+    </section>
+  );
+};
 
-      {/* Why Choose Us */}
+const Home = () => {
+  return (
+    <div>
+      {/* ✅ Hero Section */}
+      <Hero />
+
+      {/* ✅ Why Choose Us */}
       <WhyChooseUs />
 
-      {/* Testimonials */}
+      {/* ✅ Testimonials */}
       <Testimonials />
 
-      {/* Top Foods */}
+      {/* ✅ Newsletter */}
+      <Newsletter />
+
+      {/* ✅ Top Foods */}
       <TopFoods />
+
+      {/* ✅ Sales Promotion */}
+      <SalesPromotion />
+
+      {/* faq section */}
+      <FAQ></FAQ>
     </div>
   );
 };

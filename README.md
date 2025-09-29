@@ -14,3 +14,4 @@ If you are developing a production application, we recommend using TypeScript wi
 "# restaurant-web" 
 # restaurant-web-clients-
 # restaurant-web-clients-
+"# my-foodiezone-public" 
